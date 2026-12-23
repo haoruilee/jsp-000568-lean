@@ -1,0 +1,55 @@
+version: v0.4
+project:
+  name: 'JSP-000568: Phase Transition for Divisors ≡ 1 (mod m) below exp(m^α) (Erdős #697, Ha92)'
+  description: 'Clean-room Lean 4 (v4.36.0, pure 9-package Mathlib plus minimal vendored Apache-2.0
+    PaperLib/TauCeti slice) formalization proving all four solved theorems of Erdős Problem #697
+    (JSP-000568): density existence, the elementary upper bound δ(m, α) < (m^α + 1)/m, and the
+    phase transition at β = 1 / log 2 (δ(m, α) → 0 for α < 1 / log 2 and δ(m, α) → 1 for
+    α > 1 / log 2).'
+  authors:
+  - haoruilee
+  responsible_maintainers:
+  - haoruilee
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N36
+  - 11N25
+  - 68V20
+sources:
+- title: On some conjectures of P. Erdős in Astérisque. I
+  authors:
+  - R. R. Hall
+  type: paper
+  location: https://doi.org/10.1016/0022-314X(92)90096-8
+  relationship: formalizes
+  note: 'J. Number Theory 42 (1992), no. 3, 313-319 ([Ha92], Erdős Problem #697).'
+status:
+  scope: 'Complete unconditional proof of Erdos697.density_exists, Erdos697.hasDensity_δ,
+    Erdos697.erdos_697.variants.delta_lt, Erdos697.erdos_697.parts.i, and Erdos697.erdos_697.parts.ii
+    matching FormalConjectures/ErdosProblems/697.lean verbatim, plus a pure-Mathlib semantic bridge.'
+  toolchain: leanprover/lean4:v4.36.0
+  target_theorems:
+  - Erdos697.density_exists
+  - Erdos697.hasDensity_δ
+  - Erdos697.erdos_697.variants.delta_lt
+  - Erdos697.erdos_697.parts.i
+  - Erdos697.erdos_697.parts.ii
+  - JSP000568Bridge.erdos_697_part_i_unfolded
+  - JSP000568Bridge.erdos_697_part_ii_unfolded
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: AI coding agents under human direction and independent verification
+    prompting_notes: Directed, reviewed, and verified by @haoruilee; checked with Lean v4.36.0,
+      --trust=0 -DwarningAsError=true, and standard axioms only.
+review:
+  status: In progress pending Commit A lock and independent multi-kernel verification.
