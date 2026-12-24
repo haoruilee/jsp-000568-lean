@@ -25,11 +25,34 @@ sources:
   type: paper
   location: https://doi.org/10.1016/0022-314X(92)90096-8
   relationship: formalizes
-  note: 'J. Number Theory 42 (1992), no. 3, 313-319 ([Ha92], Erdős Problem #697).'
+  note: 'J. Number Theory 42 (1992), no. 3, 313-319 ([Ha92], Erdős Problem #697). Formalizes the phase transition at β = 1 / log 2 (parts.i and parts.ii) together with density_exists, hasDensity_δ, and delta_lt.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures
+  relationship: matches problem definitions and theorem statements
+  note: 'Verbatim match to FormalConjectures/ErdosProblems/697.lean and FormalConjecturesForMathlib/Data/Set/Density.lean (Apache-2.0) across Set.partialDensity, Set.HasDensity, Erdos697.density_exists, Erdos697.δ, Erdos697.hasDensity_δ, Erdos697.erdos_697.variants.delta_lt, Erdos697.erdos_697.parts.i, and Erdos697.erdos_697.parts.ii. All Lean proofs in JSP000568/ were developed clean-room.'
+- id: https://github.com/google-deepmind/formal-papers/tree/91adefe6461210c45db016e24d90cbff62062886
+  relationship: reuses vendored analytic number theory library slice
+  note: 'Vendored 17 unmodified Apache-2.0 PaperLib .lean files providing the unconditional Siegel–Walfisz theorem for primes in arithmetic progressions (PaperLib.Dynamics.NilfactorGowers.SiegelWalfisz) and its transitive PaperLib dependencies; see THIRD_PARTY.md and licenses/FormalPapers-Apache-2.0.txt.'
+- id: https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+  relationship: reuses vendored analytic number theory library slice
+  note: 'Vendored 70 unmodified Apache-2.0 TauCeti .lean files providing Mertens estimates, prime tails, Abel summation, and the transitive TauCeti import closure of the vendored PaperLib modules; see THIRD_PARTY.md and licenses/TauCeti-Apache-2.0.txt.'
+- id: https://github.com/gabriellignelli/erdos697-delta-lt
+  relationship: earlier partial formalization (density_exists / delta_lt only)
+  note: 'Public repository covering only density_exists / delta_lt; parts.i and parts.ii ([Ha92]) were unclaimed in the sources surveyed as of 2026-12-23.'
+- id: https://github.com/mxa-project0/erdos697-delta-lt
+  relationship: earlier partial formalization (density_exists / delta_lt only)
+  note: 'Public repository covering only density_exists / delta_lt; parts.i and parts.ii ([Ha92]) were unclaimed in the sources surveyed as of 2026-12-23.'
+- id: https://github.com/google-deepmind/formal-conjectures/pull/8737
+  relationship: open partial upstream PR (density_exists only)
+  note: 'Open Formal Conjectures PR covering density_exists only; does not prove parts.i or parts.ii.'
+- id: https://github.com/google-deepmind/formal-conjectures/pull/9161
+  relationship: open partial upstream PR (density_exists / delta_lt only)
+  note: 'Open Formal Conjectures PR covering density_exists and delta_lt only; does not prove parts.i or parts.ii.'
 status:
   scope: 'Complete unconditional proof of Erdos697.density_exists, Erdos697.hasDensity_δ,
     Erdos697.erdos_697.variants.delta_lt, Erdos697.erdos_697.parts.i, and Erdos697.erdos_697.parts.ii
     matching FormalConjectures/ErdosProblems/697.lean verbatim, plus a pure-Mathlib semantic bridge.'
+  proof_commit: 308cca4e2766f9fbb63cd92c05b2f9aedb5e6a18
   toolchain: leanprover/lean4:v4.36.0
   target_theorems:
   - Erdos697.density_exists
@@ -48,8 +71,7 @@ status:
 automation:
   methods:
   - method: agent
-    framework: AI coding agents under human direction and independent verification
-    prompting_notes: Directed, reviewed, and verified by @haoruilee; checked with Lean v4.36.0,
-      --trust=0 -DwarningAsError=true, and standard axioms only.
+    framework: 'AI coding agents (including Gemini coding agents) under human direction'
+    prompting_notes: 'AI coding agents drafted, formalized, and debugged the clean-room Lean 4 (v4.36.0) proofs and module structure (Density, PartI, PartII), prepared verification scripts and documentation, and executed automated checks (lake build, --trust=0 -DwarningAsError=true, audit.py, per-leaf leanchecker, lake comparator, and 3-kernel replay). Maintainer @haoruilee directed problem selection and workflow, reviewed statement parity against FormalConjectures/ErdosProblems/697.lean and Density.lean, checked transitive axiom and hygiene outputs, and verified build/CI results. Zero sorry, zero custom axioms, and zero native_decide.'
 review:
-  status: In progress pending Commit A lock and independent multi-kernel verification.
+  status: 'Automated verification completed on immutable Proof Commit A 308cca4e2766f9fbb63cd92c05b2f9aedb5e6a18 (v1.0.0-proof): GitHub Actions CI run 51305023285 (success), audit.py (standard_axioms_only, inputs_stable: true), 6/6 --trust=0 -DwarningAsError=true, 5/5 non-Challenge leaf leanchecker, 7/7 strict Expr equality, lake comparator (enable_nanoda: true), con-ron --verified --jobs=8 (72,499 decls), and nanoda_bin 0.4.17 (75,078 decls, 1 non-fatal pretty-printer notice). Maintainer @haoruilee reviewed statement parity against FormalConjectures/ErdosProblems/697.lean and Density.lean, transitive axiom/hygiene outputs, and build/CI logs. Independent external human/maintainer review is pending.'

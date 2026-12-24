@@ -48,12 +48,18 @@ lake env lean --trust=0 -DwarningAsError=true \
   JSP000568.lean Solution.lean verification/SemanticBridge.lean
 ```
 
-All 7 target/bridge declarations depend strictly on `[propext, Classical.choice, Quot.sound]` and passed `leanchecker` (5/5 non-Challenge leaf modules), `lake comparator` (`enable_nanoda: true`), official `audit.py` (`standard_axioms_only`), `con-ron --verified --jobs=8` (`72,499` declarations, `23.81s`), and `nanoda_bin 0.4.17` (`75,078` declarations, `39.25s`, 1 non-fatal pretty-printer notice `"Unable to print axioms"`).
+*(Note: post-Commit-A updates on `main` modify only documentation, verification reports, the CI workflow, and `formalization.yaml` metadata. Every `.lean` file, `comparator.json`, `lakefile.toml`, `lake-manifest.json`, `lean-toolchain`, `THIRD_PARTY.md`, and `licenses/` file remains bit-for-bit identical to immutable Proof Commit A `308cca4e2766f9fbb63cd92c05b2f9aedb5e6a18`.)*
+
+### Verification & Review Status
+
+- **Automated checks (completed on Commit A `308cca4e2766f9fbb63cd92c05b2f9aedb5e6a18`, release `v1.0.0-proof`):** GitHub Actions CI run [`51305023285`](https://github.com/haoruilee/jsp-000568-lean/actions/runs/51305023285) (`success`), official `audit.py` (`standard_axioms_only`, `inputs_stable: true`), `6/6` `lake env lean --trust=0 -DwarningAsError=true`, `5/5` non-Challenge leaf `leanchecker`, `7/7` target/bridge strict `Expr` equality and `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`, `lake comparator` (`enable_nanoda: true`), `con-ron --verified --jobs=8` (`72,499` declarations, `23.81s`), and `nanoda_bin 0.4.17` (`75,078` declarations, `39.25s`, 1 non-fatal pretty-printer notice `"Unable to print axioms"`).
+- **Maintainer review (`@haoruilee`):** reviewed statement parity against `FormalConjectures/ErdosProblems/697.lean` and `FormalConjecturesForMathlib/Data/Set/Density.lean`, transitive axiom/hygiene outputs, and build/CI logs.
+- **External review:** independent human/external maintainer review is pending.
 
 ## Attribution & Prior Partial Work
 
 - **Mathematical sources**:
   - P. Erdős, *Some unconventional problems in number theory*, Astérisque (1979), 73–82 (`[Er79e]`, tracked as Erdős Problem #697, `https://www.erdosproblems.com/697`).
   - R. R. Hall, *On some conjectures of P. Erdős in Astérisque. I*, J. Number Theory 42 (1992), no. 3, 313–319 (`doi:10.1016/0022-314X(92)90096-8`, `[Ha92]`).
-- **Lean 4 formalization**: `@haoruilee` (clean-room formalization). Open `google-deepmind/formal-conjectures` PRs `#8737` and `#9161` and public repositories `gabriellignelli/erdos697-delta-lt` and `mxa-project0/erdos697-delta-lt` cover only `density_exists` / `delta_lt`; `parts.i` and `parts.ii` (`[Ha92]`) were unclaimed.
+- **Lean 4 formalization**: `@haoruilee` (clean-room formalization). Open `google-deepmind/formal-conjectures` PRs `#8737` and `#9161` and public repositories `gabriellignelli/erdos697-delta-lt` and `mxa-project0/erdos697-delta-lt` cover only `density_exists` / `delta_lt`; `parts.i` and `parts.ii` (`[Ha92]`) were unclaimed in the sources surveyed as of 2026-12-23.
 - **License**: Apache-2.0 (see [`LICENSE`](LICENSE) and [`THIRD_PARTY.md`](THIRD_PARTY.md)).
